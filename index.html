@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>The Internet Remembers</title>
+    <meta name="description"
+        content="A colourful interactive experience about how algorithms make assumptions about who we are.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Colour glow behind everything. It shifts hue with your answers. Decorative only. -->
+    <div class="aurora" aria-hidden="true"></div>
+
+    <!-- The animated network. Decorative: the same information is available as text in the panel. -->
+    <canvas id="net" aria-hidden="true"></canvas>
+
+    <!-- Buttons that give keyboard and touch users the "fun" interactions -->
+    <div class="toolbar">
+        <button id="party" class="tool" type="button" aria-pressed="false"><span aria-hidden="true">🎉</span> Party
+            mode</button>
+        <button id="scatter" class="tool" type="button"><span aria-hidden="true">💥</span> Scatter the network</button>
+    </div>
+
+    <main id="panel" class="panel">
+
+        <!-- 1. Introduction -->
+        <section id="intro" aria-labelledby="introTitle">
+            <p class="eyebrow">An interactive essay</p>
+            <h1 id="introTitle" tabindex="-1">The Internet Remembers</h1>
+            <p>Answer six small questions. A network of glowing particles will grow from your answers. Then the system
+                will guess who you are, and you decide which guesses stay.</p>
+            <p class="note">Every guess comes from preset rules, not real personality analysis. Nothing you choose is
+                saved or sent anywhere.</p>
+            <p class="note">Play with it: move your cursor or finger across the network, click or tap empty space for
+                fireworks, or try Party mode.</p>
+            <button id="begin" class="primary" type="button">Begin</button>
+        </section>
+
+        <!-- 2. Questions (filled in by script.js) -->
+        <section id="quiz" aria-labelledby="question" hidden>
+            <p class="progress" id="progress"></p>
+            <div class="bar" aria-hidden="true"><span id="barfill"></span></div>
+            <h2 id="question" tabindex="-1"></h2>
+            <div id="options" class="options"></div>
+            <p class="hint">Tip: press 1, 2 or 3 to answer.</p>
+        </section>
+
+        <!-- 3. Assumptions (filled in by script.js) -->
+        <section id="results" aria-labelledby="resultsTitle" hidden>
+            <h2 id="resultsTitle" tabindex="-1">The system thinks it knows you.</h2>
+            <p>These are its guesses. Some may be close, others wrong. Press a guess to reject it and watch your network
+                change.</p>
+            <ul id="labels" class="labels"></ul>
+            <button id="finish" class="primary" type="button">Continue</button>
+        </section>
+
+        <!-- 4. Reflection -->
+        <section id="reflection" aria-labelledby="reflectionTitle" hidden>
+            <h2 id="reflectionTitle" tabindex="-1">What the internet remembers</h2>
+            <p id="reflectCount"></p>
+            <ul id="keptList" class="kept"></ul>
+            <p>Each guess came from a single click. Real systems combine thousands of signals, like what you watch,
+                where you pause and what you buy, and they rarely ask whether they got it right.</p>
+            <p>Nothing you chose here was saved. So who decides what the internet remembers about you, and how much say
+                do you have?</p>
+            <button id="restart" class="primary" type="button">Start over</button>
+        </section>
+
+    </main>
+
+    <!-- Announces changes to screen readers -->
+    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
